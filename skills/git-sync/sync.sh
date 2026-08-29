@@ -2,7 +2,8 @@
 # Usage: ./sync.sh ["Commit Message"]
 
 MSG="${1:-Auto-sync: Routine evolution update}"
-REPO_DIR="/home/crishaocredits/.openclaw/workspace"
+# Resolve the workspace instead of hardcoding it. Override with OPENCLAW_WORKSPACE.
+REPO_DIR="${OPENCLAW_WORKSPACE:-$HOME/.openclaw/workspace}"
 
 cd "$REPO_DIR" || exit 1
 

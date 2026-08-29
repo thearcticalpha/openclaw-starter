@@ -19,7 +19,8 @@ A ready-to-use OpenClaw agent workspace for software development. Clone this int
 ### Skills Included
 
 **Development**
-- `git-sync` — Auto-backup this workspace to GitHub
+- `memory-retention` — Automatic memory backup on every session (symlink + session-end hook)
+- `git-sync` — Manual/on-demand workspace sync to GitHub
 - `github` — `gh` CLI patterns for PRs, issues, CI
 - `docker-essentials` — Container management
 - `ci-cd` — Build/deploy automation
@@ -55,9 +56,21 @@ A ready-to-use OpenClaw agent workspace for software development. Clone this int
 4. The agent will read `BOOTSTRAP.md` and guide you through setup
 5. Set up GitHub backup early (see `skills/git-sync/SKILL.md`)
 
-## GitHub Backup
+## Memory Backup
 
-This workspace backs up to GitHub so your agent's memory survives reinstalls:
+Agent memory is stored **locally only**. If the disk dies, it is gone, so back it up.
+
+**Automatic (recommended).** Commits and pushes memory on every session end, so the
+backup does not depend on you remembering:
+
+```bash
+bash skills/memory-retention/install.sh
+```
+
+See `skills/memory-retention/SKILL.md` for the mechanics, and for the three failure modes
+(silent push failure, branch divergence, single point of failure) that naive setups miss.
+
+**Manual.** If you would rather run it yourself:
 
 ```bash
 cd ~/.openclaw/workspace
@@ -66,7 +79,7 @@ git commit -m "sync: $(date +%Y-%m-%d)"
 git push
 ```
 
-Make your workspace repo **private** — MEMORY.md can contain personal context.
+Make your workspace repo **private**. MEMORY.md accumulates personal context.
 
 ## Customizing
 
